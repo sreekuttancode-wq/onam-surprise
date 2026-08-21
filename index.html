@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Onam Surprise</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: Georgia, serif;
+        }
+
+
+        /* =========================
+           PAGE 1
+        ========================= */
+
+        #page1 {
+            width: 100%;
+            height: 100dvh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #fff8cf,
+                    #f4c542 45%,
+                    #b86b00
+                );
+        }
+
+
+        /* Decorative circles */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .circle1 {
+            width: 250px;
+            height: 250px;
+
+            background: #ffffff;
+
+            top: -80px;
+            left: -80px;
+        }
+
+        .circle2 {
+            width: 350px;
+            height: 350px;
+
+            background: #ffdf4d;
+
+            bottom: -150px;
+            right: -100px;
+        }
+
+
+        /* Title */
+
+        .title {
+            color: #8b3d00;
+
+            font-size: clamp(35px, 6vw, 70px);
+
+            margin-bottom: 45px;
+
+            padding: 0 15px;
+
+            text-shadow:
+                2px 3px 0px #ffe47a;
+
+            animation:
+                titleFloat 2s ease-in-out infinite;
+        }
+
+
+        @keyframes titleFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        /* =========================
+           GIFT
+        ========================= */
+
+        .gift-container {
+            cursor: pointer;
+
+            position: relative;
+
+            animation:
+                giftFloat 2s ease-in-out infinite;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        @keyframes giftFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+
+        .gift {
+            width: 180px;
+            height: 150px;
+
+            background: #d62828;
+
+            border-radius: 8px;
+
+            position: relative;
+
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+
+        /* Vertical ribbon */
+
+        .gift::before {
+            content: "";
+
+            position: absolute;
+
+            width: 35px;
+            height: 150px;
+
+            background: #ffd23f;
+
+            left: 72px;
+            top: 0;
+        }
+
+
+        /* Horizontal ribbon */
+
+        .gift::after {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 30px;
+
+            background: #ffd23f;
+
+            left: 0;
+            top: 55px;
+        }
+
+
+        /* Gift lid */
+
+        .lid {
+            width: 200px;
+            height: 38px;
+
+            background: #e63946;
+
+            position: absolute;
+
+            left: -10px;
+            top: -30px;
+
+            border-radius: 8px;
+
+            box-shadow:
+                0 5px 10px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* Bow */
+
+        .bow {
+            position: absolute;
+
+            width: 45px;
+            height: 45px;
+
+            border: 12px solid #ffd23f;
+
+            border-radius: 50%;
+
+            top: -60px;
+
+            z-index: 5;
+        }
+
+
+        .bow-left {
+            left: 45px;
+        }
+
+        .bow-right {
+            right: 45px;
+        }
+
+
+        /* Click text */
+
+        .click-text {
+            margin-top: 35px;
+
+            padding: 0 20px;
+
+            color: #6d2600;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            animation:
+                blink 1.5s infinite;
+        }
+
+
+        @keyframes blink {
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+
+        /* =========================
+           PAGE 2
+        ========================= */
+
+        #page2 {
+            width: 100%;
+            height: 100dvh;
+
+            display: none;
+
+            position: relative;
+
+            overflow: hidden;
+
+            background-color: #000;
+
+            background-image:
+                url("WhatsApp Image 2026-08-16 at 7.50.04 PM.jpeg");
+
+            /*
+               CONTAIN keeps the entire photo visible.
+               This is better if your photo is portrait/phone ratio.
+            */
+
+            background-size: contain;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+        }
+
+
+        /* Dark transparent overlay */
+
+        #page2::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.75),
+                    rgba(0, 0, 0, 0.05) 60%
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           ONAM WISH
+        ========================= */
+
+        .wish {
+            position: absolute;
+
+            bottom: 50px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 90%;
+
+            text-align: center;
+
+            color: white;
+
+            z-index: 2;
+
+            text-shadow:
+                2px 2px 5px black,
+                0 0 15px #ffcc33;
+
+            animation:
+                wishAppear 2s ease forwards;
+        }
+
+
+        .wish h1 {
+            font-size: clamp(35px, 6vw, 75px);
+
+            color: #ffd43b;
+
+            margin-bottom: 15px;
+        }
+
+
+        .wish p {
+            font-size: clamp(18px, 2.5vw, 30px);
+
+            line-height: 1.5;
+        }
+
+
+        @keyframes wishAppear {
+
+            from {
+                opacity: 0;
+
+                transform:
+                    translate(-50%, 40px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform:
+                    translate(-50%, 0);
+            }
+        }
+
+
+        /* =========================
+           BACK BUTTON
+        ========================= */
+
+        .back-button {
+            position: absolute;
+
+            top: 25px;
+            left: 25px;
+
+            z-index: 5;
+
+            border: none;
+
+            background:
+                rgba(255, 255, 255, 0.85);
+
+            color: #8b3d00;
+
+            padding: 12px 22px;
+
+            border-radius: 30px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        .back-button:hover {
+            transform: scale(1.08);
+
+            background: #ffd43b;
+        }
+
+
+        /* =========================
+           PHONE RESPONSIVE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            #page1,
+            #page2 {
+                width: 100%;
+                height: 100dvh;
+            }
+
+
+            /* Title */
+
+            .title {
+                font-size: 38px;
+
+                margin-bottom: 40px;
+
+                padding: 0 15px;
+            }
+
+
+            /* Gift */
+
+            .gift {
+                width: 140px;
+                height: 120px;
+            }
+
+
+            .gift::before {
+                width: 28px;
+
+                height: 120px;
+
+                left: 56px;
+            }
+
+
+            .gift::after {
+                width: 140px;
+
+                height: 25px;
+
+                top: 45px;
+            }
+
+
+            /* Lid */
+
+            .lid {
+                width: 160px;
+
+                height: 32px;
+
+                left: -10px;
+
+                top: -25px;
+            }
+
+
+            /* Bow */
+
+            .bow {
+                width: 40px;
+
+                height: 40px;
+
+                border-width: 10px;
+
+                top: -52px;
+            }
+
+
+            .bow-left {
+                left: 30px;
+            }
+
+
+            .bow-right {
+                right: 30px;
+            }
+
+
+            /* Click text */
+
+            .click-text {
+                font-size: 16px;
+
+                padding: 0 20px;
+
+                margin-top: 30px;
+            }
+
+
+            /* Back button */
+
+            .back-button {
+                top: 15px;
+
+                left: 15px;
+
+                padding: 10px 18px;
+
+                font-size: 14px;
+            }
+
+
+            /* Wish */
+
+            .wish {
+                bottom: 30px;
+
+                width: 94%;
+            }
+
+
+            .wish h1 {
+                font-size: 35px;
+
+                margin-bottom: 10px;
+            }
+
+
+            .wish p {
+                font-size: 18px;
+            }
+
+        }
+
+
+        /* =========================
+           VERY SMALL PHONES
+        ========================= */
+
+        @media (max-width: 380px) {
+
+            .title {
+                font-size: 32px;
+
+                margin-bottom: 35px;
+            }
+
+
+            .gift {
+                width: 125px;
+                height: 105px;
+            }
+
+
+            .gift::before {
+                height: 105px;
+
+                width: 25px;
+
+                left: 50px;
+            }
+
+
+            .gift::after {
+                width: 125px;
+
+                height: 23px;
+
+                top: 40px;
+            }
+
+
+            .lid {
+                width: 145px;
+
+                height: 30px;
+            }
+
+
+            .click-text {
+                font-size: 14px;
+            }
+
+
+            .wish h1 {
+                font-size: 30px;
+            }
+
+
+            .wish p {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ==================================
+         PAGE 1
+    =================================== -->
+
+    <section id="page1">
+
+        <div class="circle circle1"></div>
+
+        <div class="circle circle2"></div>
+
+
+        <h1 class="title">
+            🌼 ONAM SURPRISE 🌼
+        </h1>
+
+
+        <div
+            class="gift-container"
+            onclick="openGift()"
+        >
+
+            <div class="bow bow-left"></div>
+
+            <div class="bow bow-right"></div>
+
+            <div class="lid"></div>
+
+            <div class="gift"></div>
+
+        </div>
+
+
+        <p class="click-text">
+            🎁 Click the gift to open your Onam surprise 🎁
+        </p>
+
+    </section>
+
+
+
+    <!-- ==================================
+         PAGE 2
+    =================================== -->
+
+    <section id="page2">
+
+
+        <button
+            class="back-button"
+            onclick="goBack()"
+        >
+            ← Back
+        </button>
+
+
+        <div class="wish">
+
+            <h1>
+                🌼 Happy Onam! 🌼
+            </h1>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================
+         BACKGROUND MUSIC
+    =================================== -->
+
+    <audio
+        id="onamMusic"
+        loop
+    >
+
+        <source
+            src="WhatsApp Audio 2026-08-16 at 9.14.30 PM.mpeg"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- ==================================
+         JAVASCRIPT
+    =================================== -->
+
+    <script>
+
+        function openGift() {
+
+            // Hide Page 1
+            document.getElementById("page1").style.display = "none";
+
+
+            // Show Page 2
+            document.getElementById("page2").style.display = "block";
+
+
+            // Start music
+            const music =
+                document.getElementById("onamMusic");
+
+
+            music.volume = 0.5;
+
+
+            music.play().catch(function(error) {
+
+                console.log(
+                    "Music could not autoplay:",
+                    error
+                );
+
+            });
+
+        }
+
+
+
+        function goBack() {
+
+            // Hide Page 2
+            document.getElementById("page2").style.display = "none";
+
+
+            // Show Page 1
+            document.getElementById("page1").style.display = "flex";
+
+
+            // Stop music
+            const music =
+                document.getElementById("onamMusic");
+
+
+            music.pause();
+
+            music.currentTime = 0;
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
